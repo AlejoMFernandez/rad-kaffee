@@ -97,8 +97,8 @@ main > * { min-width: 0; }
 .cuadro::after { content: ''; position: absolute; inset: 0; background: var(--leche); opacity: 0; pointer-events: none; }
 .cuadro::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, rgba(50,31,23,.92) 0, rgba(50,31,23,.55) 15%, rgba(50,31,23,0) 30%, rgba(50,31,23,0) 70%, rgba(50,31,23,.55) 85%, rgba(50,31,23,.92) 100%); }
-.cuadro.corte::after { animation: corte .26s steps(2, end); }
-@keyframes corte { 0% { opacity: .55; } 100% { opacity: 0; } }
+.cuadro.corte::after { animation: corte .3s ease-out; }
+@keyframes corte { 0% { opacity: .32; } 100% { opacity: 0; } }
 .heroB__pie { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .heroB__pie p { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; color: var(--leche); }
 @media (max-width: 760px) {
@@ -186,7 +186,7 @@ main > * { min-width: 0; }
 .ficha__opc { display: flex; gap: 6px; align-items: center; min-height: 44px; margin-top: 6px; }
 .ficha__opc .nota { font-family: var(--t-cond); font-weight: 600; font-size: 16px; color: var(--tostado-o); }
 .chip { min-height: 40px; padding: 0 12px; border: 2px solid var(--tostado); border-radius: 10px; background: var(--papel); font-family: var(--t-cond); font-weight: 600; font-size: 16px; color: var(--tinta); }
-.chip[aria-pressed="true"] { background: var(--tostado); color: var(--papel); }
+.chip[aria-pressed="true"] { background: var(--tostado-o); border-color: var(--tostado-o); color: var(--papel); }
 .ficha__pie { position: absolute; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 12px; }
 .ficha__precio { margin: 0; font-family: var(--t-cond); font-weight: 700; font-size: 28px; line-height: 1; white-space: nowrap; }
 .mas { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--espresso); color: var(--papel); transition: transform .2s var(--ease), background .2s; }
@@ -472,3 +472,9 @@ section { scroll-margin-top: 24px; }
   .carta__pie { margin-top: 14px; gap: 4px 16px; }
 }
 .kit-line__img--na { background: var(--crudo) url(../img/rayo-tostado.svg) center / 16px 29px no-repeat; }
+
+/* --- arreglos de la revisión --- */
+.mapa img, .mapa svg { max-width: none; }
+.con-pop .kit-demo-pill { display: none !important; }
+.taller__fondo { display: none; }
+.ficha__nom { text-overflow: clip; }

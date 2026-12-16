@@ -6,6 +6,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const plata = n => '$' + n.toLocaleString('es-AR');
+  const ajustar = (el, max, min) => { el.style.fontSize = ''; let f = parseFloat(getComputedStyle(el).fontSize); const top = max || f; f = top; el.style.fontSize = f + 'px'; while (el.scrollWidth > el.clientWidth + 1 && f > min) { f -= 1; el.style.fontSize = f + 'px'; } };
 
   /* colores de la guía (sacados del PDF) */
   const C = { shot: '#4C2C1C', leche: '#F5EBC4', agua: '#A4DCD7', gin: '#FFFEE8', miel: '#CE9037', whisky: '#C9663A', choco: '#321F17' };
@@ -58,7 +59,7 @@
       el('rect', { x: 0, y: top, width: 200, height: h + 2, fill: col }, cg);
       if (espuma) for (let x = 6; x < 200; x += 13) el('circle', { cx: x, cy: top + 1, r: 6 + (x % 3), fill: col }, cg);
       if (cafe.pimienta && espuma) for (let x = 70; x < 135; x += 9) el('circle', { cx: x, cy: top - 9 - (x % 4), r: 1.6, fill: C.choco }, cg);
-      if (conTexto && h > 15) { const t = el('text', { x: 100, y: top + h / 2 + 1, fill: claro(col) ? '#3a2a20' : '#fff' }, cg); t.textContent = nom; }
+      if (conTexto && h > 15) { const t = el('text', { x: cafe.barra ? 132 : 100, y: top + h / 2 + 1, fill: claro(col) ? '#3a2a20' : '#fff' }, cg); t.textContent = nom; }
       y = top;
     });
     if (cafe.barra) { // la barra de chocolate del submarino
@@ -143,8 +144,10 @@
     ficha.classList.add('con-cafe');
     $('.ficha__num .n', ficha).textContent = `Nº ${String(i + 1).padStart(2, '0')} de ${GUIA.length} · la guía`;
     $('.ficha__cara--cafe .ficha__nom', ficha).textContent = cafe.n;
-    const fondo = $('.taller__fondo'); fondo.textContent = cafe.c; fondo.classList.remove('sirve-txt'); void fondo.offsetWidth; fondo.classList.add('sirve-txt');
+
     $('.ficha__cara--cafe .ficha__rec', ficha).textContent = cafe.r;
+    ajustar($('.ficha__cara--cafe .ficha__nom', ficha), 0, 20);
+    if (getComputedStyle($('.ficha__cara--cafe .ficha__rec', ficha)).whiteSpace === 'nowrap') ajustar($('.ficha__cara--cafe .ficha__rec', ficha), 0, 13);
     $('.ficha__precio', ficha).textContent = plata(cafe.p);
     opciones(cafe);
     const n = pedidos[i] || 0, burbuja = $('.mas__n', ficha);
@@ -222,7 +225,7 @@
         const ims = $$('img', c), k = ims.findIndex(x => x.classList.contains('on'));
         ims[k].classList.remove('on'); ims[(k + 1) % ims.length].classList.add('on');
         c.classList.remove('corte'); void c.offsetWidth; c.classList.add('corte');
-      }, 900);
+      }, innerWidth < 761 ? 2200 : 900);
     }
   }
 
@@ -242,7 +245,7 @@
   /* entradas al hacer scroll (firma: suben como un nivel de líquido) */
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
   $$('.rv').forEach((e, i) => { if (!e.style.getPropertyValue('--d')) { const sib = [...e.parentElement.children].filter(x => x.classList.contains('rv')); e.style.setProperty('--d', Math.min(4, sib.indexOf(e)) * 90); } io.observe(e); });
-  const ioEst = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { setTimeout(() => estante.classList.add('servido'), 250); ioEst.disconnect(); } }), { threshold: .3 });
+  const ioEst = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { setTimeout(() => estante.classList.add('servido'), 250); setTimeout(() => { if (actual < 0) { elegir(3, 1); estante.classList.remove('tocado'); } }, 1100); ioEst.disconnect(); } }), { threshold: .3 });
   ioEst.observe(estante);
 
   /* pestañas: aparecen al pasar el hero */
@@ -252,7 +255,7 @@
   /* la píldora del panel se esconde en el hero y en la guía */
   const tapan = new Set();
   const ioPill = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? tapan.add(x.target) : tapan.delete(x.target)); D.classList.toggle('pill-oculta', tapan.size > 0); }, { threshold: .25 });
-  ioPill.observe($('.heroB')); ioPill.observe($('.guia'));
+  ioPill.observe($('.heroB')); ioPill.observe($('.guia')); if (innerWidth < 1024) ioPill.observe($('.carta__bloques'));
 
   /* carta: en el celu, un bloque por vez con las cintas y Anterior / Siguiente */
   const bloques = $$('.bloque'), cintas = $$('.cinta-tab');
@@ -268,6 +271,17 @@
     if (scroll) $('.carta__cintas').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
   cintas.forEach(c => c.addEventListener('click', () => verTab(c)));
+  const cont = $('.carta__bloques');
+  const fijarAlto = () => {
+    cont.style.minHeight = '';
+    const ant = tActual, vis = cintas.filter(c => celu.matches || !c.classList.contains('solo-celu'));
+    let max = 0;
+    vis.forEach(c => { const b = bloques[+c.dataset.b]; bloques.forEach(x => x.classList.remove('is-on')); b.classList.add('is-on'); b.dataset.parte = c.dataset.parte; b.style.animation = 'none'; max = Math.max(max, cont.offsetHeight); b.style.animation = ''; });
+    const b = bloques[+ant.dataset.b]; bloques.forEach(x => x.classList.toggle('is-on', x === b)); b.dataset.parte = ant.dataset.parte;
+    cont.style.minHeight = max + 'px';
+  };
+  let tAlto; const refijar = () => { clearTimeout(tAlto); tAlto = setTimeout(fijarAlto, 120); };
+  document.addEventListener('kit:carta', refijar); addEventListener('resize', refijar); document.fonts && document.fonts.ready.then(refijar);
   const mover = (d) => { const v = visiblesT(); let i = v.indexOf(tActual); if (i < 0) i = v.findIndex(x => x.dataset.b === tActual.dataset.b); verTab(v[(i + d + v.length) % v.length], true); };
   $('.paso--ant').addEventListener('click', () => mover(-1));
   $('.paso--sig').addEventListener('click', () => mover(1));
