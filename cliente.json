@@ -1,0 +1,704 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+ "id": "rad-kaffee",
+ "nombre": "Rad Kaffee",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "5491125336440",
+ "instagram": "rad.kaffee",
+ "prefijoPedido": "RAD",
+ "marca": {
+  "logo": "img/logo-tostado.svg",
+  "logoPanel": "img/logo-crema.svg",
+  "colores": {
+   "fondo": "#FFFFFF",
+   "superficie": "#FFFFFF",
+   "texto": "#231F20",
+   "primario": "#4C2C1C",
+   "acento": "#CE9037",
+   "borde": "#96765C"
+  },
+  "fuentes": {
+   "titulos": "'Big Shoulders', 'Arial Narrow', sans-serif",
+   "texto": "'Barlow', system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "redondeada",
+   "sombra": "dura",
+   "borde": "2px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": false,
+  "admin": true,
+  "cartaQR": true
+ },
+ "horarios": {
+  "lun": [
+   [
+    "09:00",
+    "19:00"
+   ]
+  ],
+  "mar": [
+   [
+    "09:00",
+    "19:00"
+   ]
+  ],
+  "mie": [
+   [
+    "09:00",
+    "19:00"
+   ]
+  ],
+  "jue": [
+   [
+    "09:00",
+    "19:00"
+   ]
+  ],
+  "vie": [
+   [
+    "09:00",
+    "19:00"
+   ]
+  ],
+  "sab": [
+   [
+    "10:00",
+    "14:00"
+   ]
+  ],
+  "dom": []
+ },
+ "pedidos": {
+  "salidas": [
+   "whatsapp",
+   "mercadopago"
+  ],
+  "tipos": [
+   "retiro"
+  ],
+  "minimo": 0,
+  "retiroHoy": {
+   "cadaMin": 15,
+   "prepMin": 10,
+   "asap": true
+  }
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "eventosTipos": [
+  {
+   "id": "session",
+   "nombre": "Motorrad Session"
+  }
+ ],
+ "eventos": [],
+ "carta": {
+  "categorias": [
+   {
+    "id": "guia",
+    "nombre": "Guía de cafés"
+   },
+   {
+    "id": "frios",
+    "nombre": "Fríos"
+   },
+   {
+    "id": "bebidas",
+    "nombre": "Bebidas"
+   },
+   {
+    "id": "salado",
+    "nombre": "Salado"
+   },
+   {
+    "id": "tostadas",
+    "nombre": "Tostadas de masa madre"
+   },
+   {
+    "id": "sandwiches",
+    "nombre": "Sándwiches"
+   },
+   {
+    "id": "platos",
+    "nombre": "Platos"
+   },
+   {
+    "id": "dulce",
+    "nombre": "Dulce & casero"
+   },
+   {
+    "id": "sintacc",
+    "nombre": "Opciones sin TACC"
+   },
+   {
+    "id": "grano",
+    "nombre": "Café en grano"
+   }
+  ],
+  "productos": [
+   {
+    "id": "corto",
+    "categoria": "guia",
+    "nombre": "Doble espresso corto",
+    "precio": 4600,
+    "descripcion": "doble espresso"
+   },
+   {
+    "id": "lungo",
+    "categoria": "guia",
+    "nombre": "Doble espresso lungo",
+    "precio": 4600,
+    "descripcion": "doble espresso + agua"
+   },
+   {
+    "id": "cortado",
+    "categoria": "guia",
+    "nombre": "Cortado fuerte",
+    "precio": 5400,
+    "descripcion": "doble espresso + leche",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vahala",
+    "categoria": "guia",
+    "nombre": "Vahala",
+    "precio": 6200,
+    "descripcion": "doble espresso + gin + miel",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "mcgregor",
+    "categoria": "guia",
+    "nombre": "Mc Gregor",
+    "precio": 6500,
+    "descripcion": "doble espresso + whisky + miel",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "americano",
+    "categoria": "guia",
+    "nombre": "Americano filtrado",
+    "precio": 5600,
+    "descripcion": "filtrado, con el método a elección"
+   },
+   {
+    "id": "capuccino",
+    "categoria": "guia",
+    "nombre": "Capuccino",
+    "precio": 5600,
+    "descripcion": "espresso + leche cremosa",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "flat-white",
+    "categoria": "guia",
+    "nombre": "Flat white",
+    "precio": 5600,
+    "descripcion": "doble espresso + leche cremosa",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "moca",
+    "categoria": "guia",
+    "nombre": "Moca",
+    "precio": 6000,
+    "descripcion": "espresso + leche + chocolate",
+    "opciones": [
+     {
+      "id": "choco",
+      "nombre": "Chocolate",
+      "valores": [
+       {
+        "id": "negro",
+        "nombre": "Negro"
+       },
+       {
+        "id": "blanco",
+        "nombre": "Blanco"
+       }
+      ]
+     },
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "soft",
+    "categoria": "guia",
+    "nombre": "Café soft",
+    "precio": 6000,
+    "descripcion": "espresso + leche + caramelo o DDL",
+    "opciones": [
+     {
+      "id": "dulce",
+      "nombre": "Dulce",
+      "valores": [
+       {
+        "id": "caramelo",
+        "nombre": "Caramelo"
+       },
+       {
+        "id": "ddl",
+        "nombre": "Dulce de leche"
+       }
+      ]
+     },
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chocomarley",
+    "categoria": "guia",
+    "nombre": "Chocomarley",
+    "precio": 6500,
+    "descripcion": "espresso + choco + pimienta jamaica",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ],
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "submarino",
+    "categoria": "guia",
+    "nombre": "Submarino",
+    "precio": 5800,
+    "descripcion": "leche cremosa + chocolate",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "latte",
+    "categoria": "guia",
+    "nombre": "Latte",
+    "precio": 6500,
+    "descripcion": "espresso + leche cremosa",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "take-away",
+    "categoria": "guia",
+    "nombre": "Café take away",
+    "precio": null,
+    "descripcion": "1 o 2 shots + leche regular o vegetal",
+    "variantes": [
+     {
+      "id": "chico",
+      "nombre": "Chico",
+      "precio": 5800
+     },
+     {
+      "id": "grande",
+      "nombre": "Grande",
+      "precio": 6200
+     }
+    ],
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "regular",
+        "nombre": "Regular"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cold-brew",
+    "categoria": "frios",
+    "nombre": "Cold brew",
+    "precio": 5600,
+    "descripcion": "café infusionado en frío c/ naranja"
+   },
+   {
+    "id": "frappu",
+    "categoria": "frios",
+    "nombre": "Frappu",
+    "precio": 6500,
+    "descripcion": "espresso + leche + melado de caña"
+   },
+   {
+    "id": "espresso-tonic",
+    "categoria": "frios",
+    "nombre": "Espresso tonic",
+    "precio": 6200,
+    "descripcion": "espresso + agua tónica + hielo"
+   },
+   {
+    "id": "limonada",
+    "categoria": "bebidas",
+    "nombre": "Limonada",
+    "precio": 5000
+   },
+   {
+    "id": "limonada-hibiscus",
+    "categoria": "bebidas",
+    "nombre": "Limonada hibiscus",
+    "precio": 5500
+   },
+   {
+    "id": "jugo-naranja",
+    "categoria": "bebidas",
+    "nombre": "Jugo exprimido de naranja",
+    "precio": 5500
+   },
+   {
+    "id": "te-frio",
+    "categoria": "bebidas",
+    "nombre": "Té frío hibiscus",
+    "precio": 5000
+   },
+   {
+    "id": "agua",
+    "categoria": "bebidas",
+    "nombre": "Agua sin gas",
+    "precio": 4000
+   },
+   {
+    "id": "gaseosa",
+    "categoria": "bebidas",
+    "nombre": "Gaseosa",
+    "precio": 4800
+   },
+   {
+    "id": "agua-gas",
+    "categoria": "bebidas",
+    "nombre": "Agua con gas en lata",
+    "precio": 4800
+   },
+   {
+    "id": "cerveza",
+    "categoria": "bebidas",
+    "nombre": "Cerveza",
+    "precio": 8000
+   },
+   {
+    "id": "te-hebras",
+    "categoria": "bebidas",
+    "nombre": "Té en hebras",
+    "precio": 5000,
+    "descripcion": "negro, verde o hibiscus y jengibre"
+   },
+   {
+    "id": "pan-queso",
+    "categoria": "salado",
+    "nombre": "Pan de queso x2",
+    "precio": 5400
+   },
+   {
+    "id": "medialuna-jyq",
+    "categoria": "salado",
+    "nombre": "Medialuna de jamón y queso",
+    "precio": 5400
+   },
+   {
+    "id": "tostada-sardo",
+    "categoria": "tostadas",
+    "nombre": "Sardo + miel + almendra",
+    "precio": 9800
+   },
+   {
+    "id": "avocado-toast",
+    "categoria": "tostadas",
+    "nombre": "Avocado toast",
+    "precio": 9500
+   },
+   {
+    "id": "tostada-rider",
+    "categoria": "tostadas",
+    "nombre": "Tostada Rider",
+    "precio": 9800,
+    "descripcion": "jamón y queso + palta + tomate",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "ciabatta",
+    "categoria": "sandwiches",
+    "nombre": "Ciabatta",
+    "precio": 10000,
+    "descripcion": "jamón y queso / palta, tomate y queso"
+   },
+   {
+    "id": "sandwich-chipa",
+    "categoria": "sandwiches",
+    "nombre": "Con pan de chipá",
+    "precio": 9200
+   },
+   {
+    "id": "vegan-power",
+    "categoria": "platos",
+    "nombre": "Vegan power",
+    "precio": 8500,
+    "descripcion": "hummus de zanahoria + palta + tomates cherry + nueces / almendras",
+    "etiquetas": [
+     "veggie"
+    ]
+   },
+   {
+    "id": "healthy-break",
+    "categoria": "platos",
+    "nombre": "Healthy break",
+    "precio": 10000,
+    "descripcion": "hummus de zanahoria + palta + tomates cherry + nueces / almendras + jamón y huevo"
+   },
+   {
+    "id": "huevos",
+    "categoria": "platos",
+    "nombre": "Porción de huevos revueltos",
+    "precio": 6400
+   },
+   {
+    "id": "medialunas",
+    "categoria": "dulce",
+    "nombre": "Medialunas",
+    "precio": 2500
+   },
+   {
+    "id": "viaje-oriente",
+    "categoria": "dulce",
+    "nombre": "Viaje al Oriente",
+    "precio": 4000,
+    "descripcion": "dátil relleno de mantequilla de maní recubierto de chocolate amargo",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "alfajor-choco",
+    "categoria": "dulce",
+    "nombre": "Alfajor de chocolate",
+    "precio": 5400,
+    "descripcion": "negro o blanco"
+   },
+   {
+    "id": "alfajor-almendras",
+    "categoria": "dulce",
+    "nombre": "Alfajor de almendras",
+    "precio": 4600
+   },
+   {
+    "id": "carrot",
+    "categoria": "dulce",
+    "nombre": "Carrot cake",
+    "precio": 6000
+   },
+   {
+    "id": "barrita",
+    "categoria": "dulce",
+    "nombre": "Barrita de almendras",
+    "precio": 4600
+   },
+   {
+    "id": "cookie-pistacho",
+    "categoria": "dulce",
+    "nombre": "Cookie pistacho",
+    "precio": 4500,
+    "descripcion": "con chocolate blanco"
+   },
+   {
+    "id": "cookie-almendra",
+    "categoria": "dulce",
+    "nombre": "Cookie de almendra",
+    "precio": 4500
+   },
+   {
+    "id": "tostadas-dulces",
+    "categoria": "dulce",
+    "nombre": "Tostadas",
+    "precio": 7000,
+    "descripcion": "con queso crema y mermelada"
+   },
+   {
+    "id": "yogur",
+    "categoria": "dulce",
+    "nombre": "Yogur con granola",
+    "precio": 7000
+   },
+   {
+    "id": "pancakes",
+    "categoria": "dulce",
+    "nombre": "Pancakes de avena + fruta",
+    "precio": 8800
+   },
+   {
+    "id": "sneaker",
+    "categoria": "dulce",
+    "nombre": "Sneaker saludable",
+    "precio": 6200,
+    "descripcion": "dátil, pasta de pistacho, manteca de maní y jengibre, recubierto con chocolate"
+   },
+   {
+    "id": "brownie",
+    "categoria": "dulce",
+    "nombre": "Brownie",
+    "precio": 5200
+   },
+   {
+    "id": "lemonie",
+    "categoria": "dulce",
+    "nombre": "Lemonie",
+    "precio": 5200
+   },
+   {
+    "id": "brownie-sintacc",
+    "categoria": "sintacc",
+    "nombre": "Brownie sin TACC",
+    "precio": 5200
+   },
+   {
+    "id": "grano-250",
+    "categoria": "grano",
+    "nombre": "Café en grano Rad · 250 g",
+    "precio": 35000,
+    "descripcion": "el café de la barra, para llevarte a casa"
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tu vaso",
+  "verPedido": "Ver tu vaso",
+  "carritoVacio": "Tu vaso está vacío.",
+  "enviarPedido": "Pedir para retirar",
+  "pedidoListo": "¡Te lo servimos!"
+ }
+}

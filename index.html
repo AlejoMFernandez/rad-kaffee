@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rad Kaffee · Café de especialidad en Remeros Plaza, Nordelta</title>
+<meta name="description" content="Café de especialidad adentro de una tienda de motos. Guía de cafés, pedidos para retirar, café en grano y Motorrad Sessions. Remeros Plaza, Nordelta.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rad Kaffee">
+<meta property="og:title" content="Rad Kaffee · Café con motor en Remeros Plaza">
+<meta property="og:description" content="Café de especialidad adentro de una tienda de motos. Guía de cafés, grano y Motorrad Sessions.">
+<meta property="og:url" content="https://rad-kaffee.vercel.app/">
+<meta property="og:image" content="https://rad-kaffee.vercel.app/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Rad Kaffee: Café con motor, con fotos de la barra y la Victoria Arduino">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rad-kaffee.vercel.app/img/og.jpg?v=2">
+<meta name="theme-color" content="#4C2C1C">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var d = document.documentElement;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro');
+  })();
+</script>
+<link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/shot-640.webp" imagesrcset="img/shot-640.webp 640w, img/shot-1000.webp 1000w" imagesizes="(max-width: 760px) 330px, 33vw" fetchpriority="high">
+<link rel="stylesheet" href="css/fuentes.css?v=2">
+<link rel="stylesheet" href="kit/kit.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+<!-- INTRO: el logo se sirve -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__logo">
+    <img class="intro__vacio" src="img/logo-sombra.svg" alt="" width="626" height="736">
+    <img class="intro__lleno" src="img/logo-crema.svg" alt="" width="626" height="736">
+  </div>
+  <div class="intro__nivel"></div>
+</div>
+
+<!-- Navegación: cintas que cuelgan del borde (compu) / barra tipo app (celu). Aparece al pasar el hero. -->
+<nav class="tabs" aria-label="Secciones">
+  <a href="#guia" class="tab"><span>Guía</span></a>
+  <a href="#carta" class="tab"><span>Carta</span></a>
+  <a href="#grano" class="tab"><span>Grano</span></a>
+  <a href="#sessions" class="tab tab--solo-desk"><span>Sessions</span></a>
+  <button type="button" class="tab tab--vaso" data-kit-open="carrito" data-kit-target><span>Tu vaso <b class="vaso-n">0</b></span></button>
+</nav>
+
+<main>
+  <!-- HERO · Café con motor -->
+  <section class="heroB" aria-labelledby="hb-t">
+    <div class="heroB__top">
+      <img class="heroB__logo" src="img/logo-crema.svg" alt="Rad Kaffee" width="626" height="736">
+      <p class="heroB__lema">Spezialitäten Kaffee<br>Remeros Plaza · Nordelta</p>
+    </div>
+    <h1 id="hb-t" class="heroB__t">
+      <span class="heroB__l1"><span>Café</span></span>
+      <span class="heroB__banda" aria-hidden="true">
+        <span class="cuadro" data-fotos="shot,maquina,corazon"><img class="on" src="img/shot-640.webp" srcset="img/shot-640.webp 640w, img/shot-1000.webp 1000w" sizes="(max-width: 760px) 330px, 33vw" alt="" width="1000" height="1300" fetchpriority="high"></span>
+        <span class="cuadro" data-fotos="pour,manos,barra"><img class="on" src="img/pour-640.webp" srcset="img/pour-640.webp 640w, img/pour-1000.webp 1000w" sizes="33vw" alt="" width="1000" height="1300" loading="lazy"></span>
+        <span class="cuadro" data-fotos="manos,shot,pour"><img class="on" src="img/manos-640.webp" srcset="img/manos-640.webp 640w, img/manos-1000.webp 1000w" sizes="33vw" alt="" width="1000" height="1300" loading="lazy"></span>
+      </span>
+      <span class="heroB__l2"><span>con motor<img class="rayo" src="img/rayo-miel.svg" alt="" width="124" height="222"></span></span>
+    </h1>
+    <div class="heroB__pie">
+      <p>Café de especialidad adentro de una tienda de motos. Primer piso de Remeros Plaza, de lunes a sábado.</p>
+      <a class="cinta" href="#guia"><span>Abrí la guía de cafés</span></a>
+    </div>
+  </section>
+
+  <!-- LA GUÍA DE CAFÉS (WOW) -->
+  <section id="guia" class="guia" aria-labelledby="g-t">
+    <div class="guia__marco">
+      <div class="guia__card">
+        <header class="guia__cab">
+          <div class="guia__titulo rv">
+            <img class="rayo--chico" src="img/rayo-tostado.svg" alt="" width="124" height="222">
+            <h2 id="g-t"><span class="g1">Guía</span> <span class="g2">de</span> <span class="g3">cafés</span></h2>
+            <p class="guia__sub">c/ leche regular o vegetal</p>
+          </div>
+          <div class="guia__marca rv">
+            <img src="img/logo-tostado.svg" alt="" width="626" height="736">
+            <p>Tocá un vaso y te lo servimos capa por capa.<br>Lo sumás al pedido y lo retirás en la barra.</p>
+          </div>
+        </header>
+
+        <div class="guia__escena rv">
+          <button class="flecha flecha--ant" type="button" aria-label="Café anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+          <div class="taller" tabindex="0" role="group" aria-label="Vaso de la guía: deslizá o usá las flechas para cambiar de café">
+            <p class="taller__fondo" aria-hidden="true"></p>
+            <svg class="taza" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <div class="chorro" aria-hidden="true"></div>
+          </div>
+          <button class="flecha flecha--sig" type="button" aria-label="Café siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+
+          <article class="ficha" aria-live="polite">
+            <div class="ficha__cara ficha__cara--inv">
+              <p class="ficha__num">14 cafés · dibujados como en la carta</p>
+              <p class="ficha__nom">Elegí tu café</p>
+              <p class="ficha__rec">Tocá uno de abajo y te lo servimos capa por capa.</p>
+            </div>
+            <div class="ficha__cara ficha__cara--cafe">
+              <p class="ficha__num"><span class="n"></span></p>
+              <p class="ficha__nom"></p>
+              <p class="ficha__rec"></p>
+              <div class="ficha__opc" role="group" aria-label="Opción"></div>
+              <div class="ficha__pie">
+                <p class="ficha__precio"></p>
+                <button class="mas" type="button" aria-label="Sumar a tu vaso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="mas__n" hidden>0</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="estante rv" role="listbox" aria-label="Cafés de la guía"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA BARRA -->
+  <section id="barra" class="barra" aria-labelledby="b-t">
+    <div class="barra__in">
+      <figure class="barra__vaso rv">
+        <img src="img/maquina-640.webp" srcset="img/maquina-640.webp 640w, img/maquina-1000.webp 1000w" sizes="(max-width: 760px) 80vw, 40vw" alt="La Victoria Arduino Eagle One de Rad, con sus luces encendidas" width="1000" height="1333" loading="lazy" decoding="async">
+      </figure>
+      <div class="barra__txt">
+        <p class="kicker rv">La barra</p>
+        <h2 id="b-t" class="titulo rv">Café adentro de una tienda de motos</h2>
+        <p class="rv">En el primer piso de Remeros Plaza, en dos niveles y entre motos. Una Victoria Arduino Eagle One, filtrados en Chemex y Aeropress, tostadas de masa madre y pastelería casera. Y se puede venir con el perro.</p>
+        <ul class="chips rv" aria-label="Lo que hay">
+          <li>Especialidad</li><li>Chemex · Aeropress</li><li>Leche vegetal</li><li>Pet friendly</li><li>Sin TACC</li>
+        </ul>
+        <div class="barra__tira rv">
+          <img src="img/shot-640.webp" alt="Doble espresso saliendo de la máquina" width="640" height="1138" loading="lazy" decoding="async">
+          <img src="img/aeropress-640.webp" alt="Aeropress y la bolsa de café de Rad" width="640" height="800" loading="lazy" decoding="async">
+          <img src="img/local-640.webp" alt="El salón de Rad con ventanales y luces colgantes" width="640" height="1138" loading="lazy" decoding="async">
+          <img src="img/entrada-640.webp" alt="La entrada con el logo de Rad tallado en madera" width="640" height="853" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA VIDRIERA -->
+  <section id="carta" class="carta" aria-labelledby="c-t">
+    <div class="carta__in">
+      <header class="carta__cab">
+        <div>
+          <p class="kicker rv">La carta</p>
+          <h2 id="c-t" class="titulo rv">Para acompañar</h2>
+        </div>
+        <p class="carta__bajada rv">La misma del local. Lo que tiene <span class="mas-mini" aria-hidden="true">+</span> lo pedís para retirar en la barra.</p>
+      </header>
+
+      <div class="carta__cintas" role="tablist" aria-label="Hojas de la carta">
+        <button type="button" role="tab" class="cinta-tab" id="ct-0" aria-selected="true" aria-controls="bloque-frios" data-b="0" data-parte="0">Fríos y bebidas</button>
+        <button type="button" role="tab" class="cinta-tab" id="ct-1" aria-selected="false" aria-controls="bloque-salado" data-b="1" data-parte="1">Salado</button>
+        <button type="button" role="tab" class="cinta-tab solo-celu" id="ct-1b" aria-selected="false" aria-controls="bloque-salado" data-b="1" data-parte="2">Sándwiches y platos</button>
+        <button type="button" role="tab" class="cinta-tab" id="ct-2" aria-selected="false" aria-controls="bloque-dulce" data-b="2" data-parte="0">Dulce</button>
+        <button type="button" role="tab" class="cinta-tab" id="ct-3" aria-selected="false" aria-controls="bloque-casero" data-b="3" data-parte="0">Casero y sin TACC</button>
+      </div>
+
+      <div class="carta__bloques">
+        <div class="bloque is-on" id="bloque-frios" role="tabpanel" aria-labelledby="ct-0">
+          <figure class="bloque__foto"><img src="img/jugo-640.webp" alt="Jugo de naranja exprimido" width="640" height="853" loading="lazy" decoding="async"></figure>
+          <div class="bloque__lista">
+            <div class="col">
+              <h3 class="bloque__cinta"><span>Fríos</span></h3>
+              <p class="bloque__sub">Cafés · mocktails · cocktails</p>
+              <div data-kit="carta" id="carta-frios" data-kit-categorias="frios"></div>
+            </div>
+            <div class="col">
+              <h3 class="bloque__cinta"><span>Bebidas</span></h3>
+              <div data-kit="carta" id="carta-bebidas" data-kit-categorias="bebidas" data-kit-pedir="false"></div>
+            </div>
+          </div>
+        </div>
+        <div class="bloque" id="bloque-salado" role="tabpanel" aria-labelledby="ct-1">
+          <figure class="bloque__foto"><img src="img/rider-640.webp" alt="Tostada de masa madre con palta, tomate y huevos" width="640" height="800" loading="lazy" decoding="async"></figure>
+          <div class="bloque__lista">
+            <h3 class="bloque__cinta bloque__cinta--ancha"><span>Salado</span></h3>
+            <div class="col">
+            <div data-kit="carta" id="carta-salado" data-kit-categorias="salado"></div>
+            <h4 class="bloque__sub2">Tostadas de masa madre</h4>
+            <div data-kit="carta" id="carta-tostadas" data-kit-categorias="tostadas" data-kit-pedir="false"></div>
+            </div>
+            <div class="col">
+            <h4 class="bloque__sub2 bloque__sub2--primero">Sándwiches</h4>
+            <div data-kit="carta" id="carta-sandwiches" data-kit-categorias="sandwiches" data-kit-pedir="false"></div>
+            <h4 class="bloque__sub2">Platos</h4>
+            <div data-kit="carta" id="carta-platos" data-kit-categorias="platos" data-kit-pedir="false"></div>
+            </div>
+          </div>
+        </div>
+        <div class="bloque" id="bloque-dulce" role="tabpanel" aria-labelledby="ct-2">
+          <figure class="bloque__foto"><img src="img/alfajores-640.webp" alt="Alfajores de almendras y de chocolate de Rad" width="640" height="800" loading="lazy" decoding="async"></figure>
+          <div class="bloque__lista">
+            <h3 class="bloque__cinta bloque__cinta--ancha"><span>Dulce &amp; casero</span></h3>
+            <div class="col col--doble"><div data-kit="carta" id="carta-dulce" data-kit-categorias="dulce"></div></div>
+          </div>
+        </div>
+        <div class="bloque" id="bloque-casero" role="tabpanel" aria-labelledby="ct-3">
+          <figure class="bloque__foto"><img src="img/cookies-640.webp" alt="Cookies de pistacho y de almendra recién horneadas" width="640" height="800" loading="lazy" decoding="async"></figure>
+          <div class="bloque__lista">
+            <h3 class="bloque__cinta bloque__cinta--ancha"><span>Dulce &amp; casero</span></h3>
+            <div class="col"><div data-kit="carta" id="carta-casero" data-kit-categorias="dulce"></div></div>
+            <div class="col">
+              <h4 class="bloque__sub2 bloque__sub2--primero">Opciones sin TACC</h4>
+              <div data-kit="carta" id="carta-sintacc" data-kit-categorias="sintacc"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carta__pie">
+        <div class="carta__pasos">
+          <button type="button" class="paso paso--ant">← Anterior</button>
+          <button type="button" class="paso paso--sig">Siguiente →</button>
+        </div>
+        <a class="link-flecha" href="carta/">La carta completa, la del QR de las mesas →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAFÉ EN GRANO -->
+  <section id="grano" class="grano" aria-labelledby="gr-t">
+    <div class="grano__in">
+      <div class="grano__txt">
+        <p class="kicker rv">Café en grano</p>
+        <h2 id="gr-t" class="titulo rv">Llevate Rad a casa</h2>
+        <p class="rv">El mismo café de la barra, en su bolsa con el dibujo del local. Lo pedís acá y lo retirás cuando pasás por Remeros Plaza.</p>
+      </div>
+      <figure class="grano__bolsa rv">
+        <img src="img/bolsa-640.webp" srcset="img/bolsa-640.webp 640w, img/bolsa-1000.webp 1000w" sizes="(max-width: 760px) 70vw, 30vw" alt="La bolsa de café de especialidad de Rad, con el dibujo del local" width="1000" height="1778" loading="lazy" decoding="async">
+      </figure>
+      <div class="grano__compra rv">
+        <p class="grano__peso">250 g</p>
+        <p class="grano__precio">$35.000</p>
+        <div class="grano__qty" data-kit-qty="grano-250"></div>
+        <p class="grano__nota">Retiro en la barra · pagás por Mercado Pago o al retirar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTORRAD SESSIONS -->
+  <section id="sessions" class="sessions" aria-labelledby="s-t">
+    <div class="sessions__in">
+      <figure class="sessions__foto rv">
+        <img src="img/sessions-640.webp" srcset="img/sessions-640.webp 640w, img/sessions-1000.webp 1000w" sizes="(max-width: 760px) 90vw, 42vw" alt="Música en vivo en el escenario de las Motorrad Sessions, con el cartel LIVE RIDE" width="1000" height="1778" loading="lazy" decoding="async">
+      </figure>
+      <div class="sessions__txt">
+        <p class="kicker kicker--miel rv">Música en vivo</p>
+        <h2 id="s-t" class="sessions__t rv">Motorrad <span>Sessions</span></h2>
+        <p class="rv">Música en vivo entre motos y café, en el escenario de la tienda. Las fechas salen en el Instagram y en esta agenda.</p>
+        <div class="agenda rv" aria-live="polite">
+          <p class="agenda__vacia">La próxima fecha se anuncia muy pronto.</p>
+        </div>
+        <button type="button" class="cinta cinta--leche rv" data-abrir="avisame"><span>Avisame de la próxima</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO LLEGAR -->
+  <section id="llegar" class="llegar" aria-labelledby="l-t">
+    <div class="llegar__in">
+      <div class="llegar__info">
+        <p class="kicker rv">Cómo llegar</p>
+        <h2 id="l-t" class="titulo rv">Remeros Plaza, primer piso</h2>
+        <p class="estado rv" data-estado><span class="estado__dot"></span><span class="estado__txt">Horario</span></p>
+        <p class="llegar__dir rv">Av. Santa María de las Conchas 4711, Local 1002<br>Tigre · Nordelta</p>
+        <dl class="horarios rv">
+          <div><dt>Lunes a viernes</dt><dd>9:00 a 19:00 hs</dd></div>
+          <div><dt>Sábado</dt><dd>10:00 a 14:00 hs</dd></div>
+          <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+        </dl>
+        <div class="llegar__btns rv">
+          <a class="cinta" href="https://www.google.com/maps/search/?api=1&amp;query=Rad%20Kaffee&amp;query_place_id=ChIJTZveAg2nvJURngBRebsh3xw" target="_blank" rel="noopener"><span>Abrir en Google Maps</span></a>
+          <a class="link-flecha" href="https://wa.me/5491125336440" target="_blank" rel="noopener">WhatsApp +54 9 11 2533-6440 →</a>
+        </div>
+      </div>
+      <div class="mapa rv" data-kit-mapa data-lat="-34.4063209" data-lng="-58.6205004" data-zoom="16" data-nombre="Rad Kaffee" data-direccion="Remeros Plaza, 1er piso · Local 1002" data-globo-alto="64" data-filtro="sepia(.22) saturate(.75)">
+        <template data-kit-mapa-pin>
+          <svg width="52" height="64" viewBox="0 0 52 64" aria-hidden="true"><path d="M26 63 C26 63 4 40 4 24 a22 22 0 0 1 44 0 C48 40 26 63 26 63Z" fill="#4C2C1C" stroke="#F5EBC4" stroke-width="3"/><path d="M23 9 L35 24 L27.5 25.5 L32 40 L17 22 L25 20.5Z" fill="#CE9037"/></svg>
+        </template>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie__in">
+    <img src="img/logo-crema.svg" alt="Rad Kaffee" width="626" height="736" loading="lazy">
+    <p class="pie__lema">Café de especialidad · spezialitäten kaffee</p>
+    <ul class="pie__links">
+      <li><a href="https://www.instagram.com/rad.kaffee/" target="_blank" rel="noopener">Instagram @rad.kaffee</a></li>
+      <li><a href="https://wa.me/5491125336440" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="carta/">Carta</a></li>
+    </ul>
+    <p class="pie__credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+  </div>
+</footer>
+
+<!-- Popup: avisame de la próxima session -->
+<div class="pop" id="pop-avisame" role="dialog" aria-modal="true" aria-labelledby="pa-t" hidden>
+  <div class="pop__fondo" data-cerrar></div>
+  <div class="pop__caja">
+    <button type="button" class="pop__x" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="kicker kicker--miel">Motorrad Sessions</p>
+    <h3 id="pa-t" class="pop__t">Te avisamos de la próxima</h3>
+    <p>Mandanos un WhatsApp y te escribimos cuando salga la fecha. También las anunciamos en Instagram.</p>
+    <div class="pop__btns">
+      <a class="cinta cinta--leche" href="https://wa.me/5491125336440?text=Hola%20Rad!%20Quiero%20que%20me%20avisen%20de%20la%20pr%C3%B3xima%20Motorrad%20Session" target="_blank" rel="noopener"><span>Avisame por WhatsApp</span></a>
+      <a class="link-flecha link-flecha--leche" href="https://www.instagram.com/rad.kaffee/" target="_blank" rel="noopener">Seguir @rad.kaffee →</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js?v=2" defer></script>
+<script type="module">
+  const esc = (x) => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tpl = (p, ctx) => {
+    const vs = Array.isArray(p.variantes) ? p.variantes.filter(v => v && v.precio != null) : [];
+    const precio = vs.length ? ctx.money(vs[0].precio) : (ctx.money(p.precio) || 'Consultar');
+    const precioTxt = esc(precio);
+    const pedir = ctx.carrito && ctx.pedible(p);
+    return `<div class="it__txt"><p class="it__nom">${esc(p.nombre)}${(p.etiquetas || []).includes('casa') ? ' <span class="it__casa">de la casa</span>' : ''}</p>${p.descripcion ? `<p class="it__desc">${esc(p.descripcion)}</p>` : ''}</div>
+      <span class="it__puntos" aria-hidden="true"></span><span class="it__precio">${precioTxt}</span>${pedir ? `<div class="kit-qty" data-kit-qty="${esc(p.id)}"></div>` : '<span class="it__hueco" aria-hidden="true"></span>'}`;
+  };
+  const sinPedir = (p, ctx) => tpl(p, { ...ctx, carrito: null });
+  const DULCE1 = new Set(['medialunas', 'viaje-oriente', 'alfajor-choco', 'alfajor-almendras', 'carrot', 'barrita', 'cookie-pistacho', 'cookie-almendra']);
+  const cartas = {};
+  ['carta-frios', 'carta-salado', 'carta-sintacc'].forEach(id => cartas[id] = { template: tpl, itemClass: 'it' });
+  cartas['carta-dulce'] = { template: tpl, itemClass: 'it', filtro: p => DULCE1.has(p.id) };
+  cartas['carta-casero'] = { template: tpl, itemClass: 'it', filtro: p => !DULCE1.has(p.id) };
+  ['carta-bebidas', 'carta-tostadas', 'carta-sandwiches', 'carta-platos'].forEach(id => cartas[id] = { template: sinPedir, itemClass: 'it it--solo', pedir: false });
+  // el kit arranca después de la primera pantalla: así no le saca ancho de banda a la foto del hero
+  const arrancar = async () => {
+    try {
+      const { initKit } = await import('./kit/kit.js?v=2');
+      const kit = await initKit({ config: 'cliente.json', cartas, carta: { template: tpl, itemClass: 'it' }, carrito: { fab: false, label: 'Tu vaso' }, imagenes: { lqip: 'img/lqip.json' } });
+      window.radKit = kit;
+      document.dispatchEvent(new CustomEvent('rad:kit', { detail: kit }));
+    } catch (err) { console.warn('[rad] kit', err); }
+  };
+  const luego = () => setTimeout(arrancar, 250);
+  if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
+</script>
+</body>
+</html>
